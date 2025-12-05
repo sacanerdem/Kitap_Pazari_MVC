@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="618cd93181654e50bb84290b7c804a9c" Name="Diagram1" ZoomLevel="37">
+        <EntityTypeShape EntityType="KITAPPAZARIModel.KATEGORI" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.KITAP" Width="1.625" PointX="2.875" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.KITAPSATICI" Width="1.625" PointX="5.125" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.KULLANICI" Width="1.5" PointX="1.125" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.MUSTERI" Width="1.625" PointX="3.25" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.SATICI" Width="1.625" PointX="2.875" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.SEPET" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.SIPARI" Width="1.625" PointX="7.375" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.YAYINEVI" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="KITAPPAZARIModel.YAZAR" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__KITAP__kategoriI__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__KITAP__yayineviI__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__KITAP__yazarID__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__KITAPSATI__kitap__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__SEPET__kitapID__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__KITAPSATI__satic__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__MUSTERI__kID__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__SATICI__kID__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__SEPET__musteriID__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="KITAPPAZARIModel.FK__SIPARIS__musteri__282DF8C2" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

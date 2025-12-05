@@ -1,0 +1,156 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|c:\\users\\kubra\\source\\repos\\kitappazari2\\kitappazari2\\security\\userroleprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\security\\userroleprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|C:\\Users\\kubra\\source\\repos\\KitapPazari2\\kitappazari2\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|c:\\users\\kubra\\source\\repos\\kitappazari2\\kitappazari2\\views\\buy\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\views\\buy\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|C:\\Users\\kubra\\source\\repos\\KitapPazari2\\kitappazari2\\controllers\\buycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\controllers\\buycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|c:\\users\\kubra\\source\\repos\\kitappazari2\\kitappazari2\\controllers\\aboutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\controllers\\aboutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|c:\\users\\kubra\\source\\repos\\kitappazari2\\kitappazari2\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|c:\\users\\kubra\\source\\repos\\kitappazari2\\kitappazari2\\views\\home\\kayitol.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\views\\home\\kayitol.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|c:\\users\\kubra\\source\\repos\\kitappazari2\\kitappazari2\\views\\home\\giris.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{41B00868-8AF8-4067-911E-8285CCC071E1}|KitapPazari2\\KitapPazari2.csproj|solutionrelative:kitappazari2\\views\\home\\giris.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserRoleProvider.cs",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Security\\UserRoleProvider.cs",
+              "RelativeDocumentMoniker": "KitapPazari2\\Security\\UserRoleProvider.cs",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Security\\UserRoleProvider.cs",
+              "RelativeToolTip": "KitapPazari2\\Security\\UserRoleProvider.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T17:43:47.457Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Buy\\Index.cshtml",
+              "RelativeDocumentMoniker": "KitapPazari2\\Views\\Buy\\Index.cshtml",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Buy\\Index.cshtml",
+              "RelativeToolTip": "KitapPazari2\\Views\\Buy\\Index.cshtml",
+              "ViewState": "AQIAADMAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-07-30T17:35:52.867Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Kayitol.cshtml",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Home\\Kayitol.cshtml",
+              "RelativeDocumentMoniker": "KitapPazari2\\Views\\Home\\Kayitol.cshtml",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Home\\Kayitol.cshtml",
+              "RelativeToolTip": "KitapPazari2\\Views\\Home\\Kayitol.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-07-30T17:35:22.086Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "KitapPazari2\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "KitapPazari2\\Views\\Home\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-07-30T17:35:19.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Giris.cshtml",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Home\\Giris.cshtml",
+              "RelativeDocumentMoniker": "KitapPazari2\\Views\\Home\\Giris.cshtml",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Views\\Home\\Giris.cshtml*",
+              "RelativeToolTip": "KitapPazari2\\Views\\Home\\Giris.cshtml*",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-07-30T17:35:05.253Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "KitapPazari2\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Controllers\\CartController.cs",
+              "RelativeToolTip": "KitapPazari2\\Controllers\\CartController.cs",
+              "ViewState": "AQIAABAAAAAAAAAAAAAQwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-29T07:18:06.894Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BuyController.cs",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Controllers\\BuyController.cs",
+              "RelativeDocumentMoniker": "KitapPazari2\\Controllers\\BuyController.cs",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Controllers\\BuyController.cs",
+              "RelativeToolTip": "KitapPazari2\\Controllers\\BuyController.cs",
+              "ViewState": "AQIAAAsAAAAAAAAAAAAAwDgAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-29T07:13:10.805Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AboutController.cs",
+              "DocumentMoniker": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Controllers\\AboutController.cs",
+              "RelativeDocumentMoniker": "KitapPazari2\\Controllers\\AboutController.cs",
+              "ToolTip": "C:\\Users\\kubra\\source\\repos\\KitapPazari2\\KitapPazari2\\Controllers\\AboutController.cs",
+              "RelativeToolTip": "KitapPazari2\\Controllers\\AboutController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T17:34:52.934Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

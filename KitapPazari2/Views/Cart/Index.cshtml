@@ -1,0 +1,164 @@
+﻿@using KitapPazari2.Models
+@model List<SEPET>
+
+@{
+    ViewBag.Title = "Sepetim";
+}
+
+<h2>Sepetim</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Kitap Adı</th>
+            <th>Fiyat</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr data-id="@item.sepetID">
+                <td>@item.KITAP.kitapAdi</td>
+                <td>@string.Format(new System.Globalization.CultureInfo("tr-TR"), "{0:C2}", item.KITAP.fiyat)</td>
+                <td>
+                    <button class="btn btn-danger remove-item" data-id="@item.sepetID">×</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="alert alert-info d-flex justify-content-between align-items-center">
+    <div>
+        <strong>Toplam Fiyat: </strong> <span id="toplamFiyat"></span>
+    </div>
+    <div>
+        @using (Html.BeginForm("CreateOrder", "Cart", FormMethod.Post))
+        {
+            <button type="submit" class="btn btn-success">Sipariş Ver</button>
+        }
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ordersModal">Siparişlerim</button>
+    </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">Ürünü Sil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bu ürünü sepetinizden çıkarmak istediğinize emin misiniz?</p>
+                <p class="hata" style="color:red;"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-danger confirm-delete">Sil</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Orders Modal -->
+<div class="modal fade" id="ordersModal" tabindex="-1" aria-labelledby="ordersModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="ordersModalLabel">Siparişlerim</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="orders-content"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var sepetIdToDelete;
+
+            // Toplam fiyatı hesapla ve güncelle
+            function updateTotalPrice() {
+                var toplamFiyat = 0;
+                $('.table tbody tr').each(function () {
+                    var fiyat = parseFloat($(this).find('td:nth-child(2)').text().replace('₺', '').replace(',', '.'));
+                    toplamFiyat += fiyat;
+                });
+                $('#toplamFiyat').text(toplamFiyat.toFixed(2) + ' ₺');
+            }
+
+            updateTotalPrice();
+
+            $(".remove-item").click(function (e) {
+                e.preventDefault();
+                sepetIdToDelete = $(this).data("id");
+                $("#confirmDeleteModal").modal('show');
+            });
+
+            $(".confirm-delete").click(function () {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("RemoveFromCart", "Cart")',
+                    data: { id: sepetIdToDelete },
+                    success: function () {
+                        $('tr[data-id="' + sepetIdToDelete + '"]').remove();
+                        $('#confirmDeleteModal').modal('hide');
+
+                        updateTotalPrice();
+                    },
+                    error: function () {
+                        $(".modal-body .hata").html("Bir hata oluştu.");
+                    }
+                });
+            });
+
+            // Siparişlerimi göster
+            $('[data-bs-target="#ordersModal"]').click(function () {
+                $.ajax({
+                    url: '@Url.Action("GetOrders", "Cart")',
+                    type: 'GET',
+                    success: function (data) {
+                        var ordersHtml = `
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Sipariş ID</th>
+                                        <th>Sipariş Tarihi</th>
+                                        <th>Tutar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+
+                        data.forEach(function (order) {
+                            ordersHtml += `
+                                <tr>
+                                    <td>${order.siparisID}</td>
+                                    <td>${order.siparisTarih}</td>
+                                    <td>${order.tutar.toFixed(2)} ₺</td>
+                                </tr>`;
+                        });
+
+                        ordersHtml += `
+                                </tbody>
+                            </table>`;
+
+                        $("#orders-content").html(ordersHtml);
+                    },
+                    error: function () {
+                        alert("Siparişler yüklenirken bir hata oluştu.");
+                    }
+                });
+            });
+        });
+    </script>
+}

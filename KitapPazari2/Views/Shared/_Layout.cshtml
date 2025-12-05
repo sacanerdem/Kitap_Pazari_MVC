@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>@ViewBag.Title - Kitap Pazarı</title>
+    <link rel="icon" type="image/x-icon" href="~/assets/favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/styles.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">Kitap Pazarı</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")">Anasayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "About")">Hakkımızda</a></li>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        if (User.IsInRole("M"))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Buy")">Kitap Satın Al</a></li>
+                        }
+                        else if (User.IsInRole("S"))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Sell")">Kitap Sat</a></li>
+                        }
+                        else if (User.IsInRole("A"))
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Delete")">Kitap Sil</a></li>
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Sell")">Kitap Sat</a></li>
+                        }
+                    }
+                </ul>
+                <form class="d-flex">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        var kullaniciAdi = User.Identity.Name;
+                        var rol = User.IsInRole("M") ? "Müşteri" : User.IsInRole("S") ? "Satıcı" : "Admin";
+                        <span class="navbar-text me-3">@kullaniciAdi - @rol</span>
+                        if (User.IsInRole("M"))
+                        {
+                            <a class="btn btn-outline-dark" href="@Url.Action("Index", "Cart")">
+                                <i class="bi-cart-fill me-1"></i>
+                                Sepet
+                                <span class="badge bg-dark text-white ms-1 rounded-pill">@ViewBag.SepetCount</span>
+                            </a>
+                        }
+                        <a class="btn btn-outline-dark ms-2" href="@Url.Action("Cikis", "Home")">Çıkış Yap</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-dark" href="@Url.Action("Giris", "Home")">Giriş Yap</a>
+                        <a class="btn btn-outline-dark ms-2" href="@Url.Action("Kayitol", "Home")">Üye Ol</a>
+                    }
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        @RenderBody()
+    </div>
+    <footer class="py-5 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">Telif Hakkı &copy; Kitap Pazarı 2023</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Scripts/scripts.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

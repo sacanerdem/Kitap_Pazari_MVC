@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="KITAPPAZARIModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="KATEGORI">
+    <Key>
+      <PropertyRef Name="kategoriID" />
+    </Key>
+    <Property Name="kategoriID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kategoriAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="KITAP">
+    <Key>
+      <PropertyRef Name="kitapID" />
+    </Key>
+    <Property Name="kitapID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kitapAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="basımYili" Type="int" Nullable="false" />
+    <Property Name="sayfaSayisi" Type="int" Nullable="false" />
+    <Property Name="fiyat" Type="money" Nullable="false" />
+    <Property Name="yayineviID" Type="int" Nullable="false" />
+    <Property Name="kategoriID" Type="int" Nullable="false" />
+    <Property Name="yazarID" Type="int" Nullable="false" />
+    <Property Name="kitapResmi" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="KITAPSATICI">
+    <Key>
+      <PropertyRef Name="kitapSaticiID" />
+    </Key>
+    <Property Name="kitapSaticiID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kitapID" Type="int" Nullable="false" />
+    <Property Name="saticiID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="KULLANICI">
+    <Key>
+      <PropertyRef Name="kID" />
+    </Key>
+    <Property Name="kID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="kSoyad" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="kAdresi" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="kMail" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="kTel" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="kKullaniciAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="kSifre" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="rol" Type="nvarchar" MaxLength="10" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MUSTERI">
+    <Key>
+      <PropertyRef Name="musteriID" />
+    </Key>
+    <Property Name="musteriID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SATICI">
+    <Key>
+      <PropertyRef Name="saticiID" />
+    </Key>
+    <Property Name="saticiID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEPET">
+    <Key>
+      <PropertyRef Name="sepetID" />
+    </Key>
+    <Property Name="sepetID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kitapID" Type="int" Nullable="false" />
+    <Property Name="musteriID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SIPARIS">
+    <Key>
+      <PropertyRef Name="siparisID" />
+    </Key>
+    <Property Name="siparisID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="musteriID" Type="int" Nullable="false" />
+    <Property Name="siparisTarih" Type="datetime" />
+    <Property Name="tutar" Type="money" Nullable="false" />
+  </EntityType>
+  <EntityType Name="YAYINEVI">
+    <Key>
+      <PropertyRef Name="yayineviID" />
+    </Key>
+    <Property Name="yayineviID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="yayineviAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="YAZAR">
+    <Key>
+      <PropertyRef Name="yazarID" />
+    </Key>
+    <Property Name="yazarID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="yazarAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="yazarSoyad" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__KITAP__kategoriI__534D60F1">
+    <End Role="KATEGORI" Type="Self.KATEGORI" Multiplicity="1" />
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KATEGORI">
+        <PropertyRef Name="kategoriID" />
+      </Principal>
+      <Dependent Role="KITAP">
+        <PropertyRef Name="kategoriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAP__yayineviI__5441852A">
+    <End Role="YAYINEVI" Type="Self.YAYINEVI" Multiplicity="1" />
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="YAYINEVI">
+        <PropertyRef Name="yayineviID" />
+      </Principal>
+      <Dependent Role="KITAP">
+        <PropertyRef Name="yayineviID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAP__yazarID__5535A963">
+    <End Role="YAZAR" Type="Self.YAZAR" Multiplicity="1" />
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="YAZAR">
+        <PropertyRef Name="yazarID" />
+      </Principal>
+      <Dependent Role="KITAP">
+        <PropertyRef Name="yazarID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAPSATI__kitap__5629CD9C">
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="1" />
+    <End Role="KITAPSATICI" Type="Self.KITAPSATICI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KITAP">
+        <PropertyRef Name="kitapID" />
+      </Principal>
+      <Dependent Role="KITAPSATICI">
+        <PropertyRef Name="kitapID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAPSATI__satic__571DF1D5">
+    <End Role="SATICI" Type="Self.SATICI" Multiplicity="1" />
+    <End Role="KITAPSATICI" Type="Self.KITAPSATICI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SATICI">
+        <PropertyRef Name="saticiID" />
+      </Principal>
+      <Dependent Role="KITAPSATICI">
+        <PropertyRef Name="saticiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__MUSTERI__kID__5812160E">
+    <End Role="KULLANICI" Type="Self.KULLANICI" Multiplicity="1" />
+    <End Role="MUSTERI" Type="Self.MUSTERI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KULLANICI">
+        <PropertyRef Name="kID" />
+      </Principal>
+      <Dependent Role="MUSTERI">
+        <PropertyRef Name="kID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SATICI__kID__59063A47">
+    <End Role="KULLANICI" Type="Self.KULLANICI" Multiplicity="1" />
+    <End Role="SATICI" Type="Self.SATICI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KULLANICI">
+        <PropertyRef Name="kID" />
+      </Principal>
+      <Dependent Role="SATICI">
+        <PropertyRef Name="kID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEPET__kitapID__59FA5E80">
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="1" />
+    <End Role="SEPET" Type="Self.SEPET" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KITAP">
+        <PropertyRef Name="kitapID" />
+      </Principal>
+      <Dependent Role="SEPET">
+        <PropertyRef Name="kitapID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEPET__musteriID__5AEE82B9">
+    <End Role="MUSTERI" Type="Self.MUSTERI" Multiplicity="1" />
+    <End Role="SEPET" Type="Self.SEPET" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MUSTERI">
+        <PropertyRef Name="musteriID" />
+      </Principal>
+      <Dependent Role="SEPET">
+        <PropertyRef Name="musteriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SIPARIS__musteri__282DF8C2">
+    <End Role="SEPET" Type="Self.SEPET" Multiplicity="1" />
+    <End Role="SIPARIS" Type="Self.SIPARIS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEPET">
+        <PropertyRef Name="sepetID" />
+      </Principal>
+      <Dependent Role="SIPARIS">
+        <PropertyRef Name="musteriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="KITAPPAZARIModelStoreContainer">
+    <EntitySet Name="KATEGORI" EntityType="Self.KATEGORI" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KITAP" EntityType="Self.KITAP" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KITAPSATICI" EntityType="Self.KITAPSATICI" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KULLANICI" EntityType="Self.KULLANICI" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MUSTERI" EntityType="Self.MUSTERI" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SATICI" EntityType="Self.SATICI" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEPET" EntityType="Self.SEPET" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SIPARIS" EntityType="Self.SIPARIS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="YAYINEVI" EntityType="Self.YAYINEVI" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="YAZAR" EntityType="Self.YAZAR" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__KITAP__kategoriI__534D60F1" Association="Self.FK__KITAP__kategoriI__534D60F1">
+      <End Role="KATEGORI" EntitySet="KATEGORI" />
+      <End Role="KITAP" EntitySet="KITAP" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAP__yayineviI__5441852A" Association="Self.FK__KITAP__yayineviI__5441852A">
+      <End Role="YAYINEVI" EntitySet="YAYINEVI" />
+      <End Role="KITAP" EntitySet="KITAP" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAP__yazarID__5535A963" Association="Self.FK__KITAP__yazarID__5535A963">
+      <End Role="YAZAR" EntitySet="YAZAR" />
+      <End Role="KITAP" EntitySet="KITAP" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAPSATI__kitap__5629CD9C" Association="Self.FK__KITAPSATI__kitap__5629CD9C">
+      <End Role="KITAP" EntitySet="KITAP" />
+      <End Role="KITAPSATICI" EntitySet="KITAPSATICI" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAPSATI__satic__571DF1D5" Association="Self.FK__KITAPSATI__satic__571DF1D5">
+      <End Role="SATICI" EntitySet="SATICI" />
+      <End Role="KITAPSATICI" EntitySet="KITAPSATICI" />
+    </AssociationSet>
+    <AssociationSet Name="FK__MUSTERI__kID__5812160E" Association="Self.FK__MUSTERI__kID__5812160E">
+      <End Role="KULLANICI" EntitySet="KULLANICI" />
+      <End Role="MUSTERI" EntitySet="MUSTERI" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SATICI__kID__59063A47" Association="Self.FK__SATICI__kID__59063A47">
+      <End Role="KULLANICI" EntitySet="KULLANICI" />
+      <End Role="SATICI" EntitySet="SATICI" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEPET__kitapID__59FA5E80" Association="Self.FK__SEPET__kitapID__59FA5E80">
+      <End Role="KITAP" EntitySet="KITAP" />
+      <End Role="SEPET" EntitySet="SEPET" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEPET__musteriID__5AEE82B9" Association="Self.FK__SEPET__musteriID__5AEE82B9">
+      <End Role="MUSTERI" EntitySet="MUSTERI" />
+      <End Role="SEPET" EntitySet="SEPET" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SIPARIS__musteri__282DF8C2" Association="Self.FK__SIPARIS__musteri__282DF8C2">
+      <End Role="SEPET" EntitySet="SEPET" />
+      <End Role="SIPARIS" EntitySet="SIPARIS" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

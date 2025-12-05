@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="KITAPPAZARIModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="KATEGORI">
+    <Key>
+      <PropertyRef Name="kategoriID" />
+    </Key>
+    <Property Name="kategoriID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="kategoriAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="KITAPs" Relationship="Self.FK__KITAP__kategoriI__534D60F1" FromRole="KATEGORI" ToRole="KITAP" />
+  </EntityType>
+  <EntityType Name="KITAP">
+    <Key>
+      <PropertyRef Name="kitapID" />
+    </Key>
+    <Property Name="kitapID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="kitapAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="basımYili" Type="Int32" Nullable="false" />
+    <Property Name="sayfaSayisi" Type="Int32" Nullable="false" />
+    <Property Name="fiyat" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="yayineviID" Type="Int32" Nullable="false" />
+    <Property Name="kategoriID" Type="Int32" Nullable="false" />
+    <Property Name="yazarID" Type="Int32" Nullable="false" />
+    <Property Name="kitapResmi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="KATEGORI" Relationship="Self.FK__KITAP__kategoriI__534D60F1" FromRole="KITAP" ToRole="KATEGORI" />
+    <NavigationProperty Name="YAYINEVI" Relationship="Self.FK__KITAP__yayineviI__5441852A" FromRole="KITAP" ToRole="YAYINEVI" />
+    <NavigationProperty Name="YAZAR" Relationship="Self.FK__KITAP__yazarID__5535A963" FromRole="KITAP" ToRole="YAZAR" />
+    <NavigationProperty Name="KITAPSATICIs" Relationship="Self.FK__KITAPSATI__kitap__5629CD9C" FromRole="KITAP" ToRole="KITAPSATICI" />
+    <NavigationProperty Name="SEPETs" Relationship="Self.FK__SEPET__kitapID__59FA5E80" FromRole="KITAP" ToRole="SEPET" />
+  </EntityType>
+  <EntityType Name="KITAPSATICI">
+    <Key>
+      <PropertyRef Name="kitapSaticiID" />
+    </Key>
+    <Property Name="kitapSaticiID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="kitapID" Type="Int32" Nullable="false" />
+    <Property Name="saticiID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="KITAP" Relationship="Self.FK__KITAPSATI__kitap__5629CD9C" FromRole="KITAPSATICI" ToRole="KITAP" />
+    <NavigationProperty Name="SATICI" Relationship="Self.FK__KITAPSATI__satic__571DF1D5" FromRole="KITAPSATICI" ToRole="SATICI" />
+  </EntityType>
+  <EntityType Name="KULLANICI">
+    <Key>
+      <PropertyRef Name="kID" />
+    </Key>
+    <Property Name="kID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="kAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="kSoyad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="kAdresi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="kMail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="kTel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="kKullaniciAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="kSifre" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="rol" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="MUSTERIs" Relationship="Self.FK__MUSTERI__kID__5812160E" FromRole="KULLANICI" ToRole="MUSTERI" />
+    <NavigationProperty Name="SATICIs" Relationship="Self.FK__SATICI__kID__59063A47" FromRole="KULLANICI" ToRole="SATICI" />
+  </EntityType>
+  <EntityType Name="MUSTERI">
+    <Key>
+      <PropertyRef Name="musteriID" />
+    </Key>
+    <Property Name="musteriID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="kID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="KULLANICI" Relationship="Self.FK__MUSTERI__kID__5812160E" FromRole="MUSTERI" ToRole="KULLANICI" />
+    <NavigationProperty Name="SEPETs" Relationship="Self.FK__SEPET__musteriID__5AEE82B9" FromRole="MUSTERI" ToRole="SEPET" />
+  </EntityType>
+  <EntityType Name="SATICI">
+    <Key>
+      <PropertyRef Name="saticiID" />
+    </Key>
+    <Property Name="saticiID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="kID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="KITAPSATICIs" Relationship="Self.FK__KITAPSATI__satic__571DF1D5" FromRole="SATICI" ToRole="KITAPSATICI" />
+    <NavigationProperty Name="KULLANICI" Relationship="Self.FK__SATICI__kID__59063A47" FromRole="SATICI" ToRole="KULLANICI" />
+  </EntityType>
+  <EntityType Name="SEPET">
+    <Key>
+      <PropertyRef Name="sepetID" />
+    </Key>
+    <Property Name="sepetID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="kitapID" Type="Int32" Nullable="false" />
+    <Property Name="musteriID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="KITAP" Relationship="Self.FK__SEPET__kitapID__59FA5E80" FromRole="SEPET" ToRole="KITAP" />
+    <NavigationProperty Name="MUSTERI" Relationship="Self.FK__SEPET__musteriID__5AEE82B9" FromRole="SEPET" ToRole="MUSTERI" />
+    <NavigationProperty Name="SIPARIS" Relationship="Self.FK__SIPARIS__musteri__282DF8C2" FromRole="SEPET" ToRole="SIPARIS" />
+  </EntityType>
+  <EntityType Name="SIPARI">
+    <Key>
+      <PropertyRef Name="siparisID" />
+    </Key>
+    <Property Name="siparisID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="musteriID" Type="Int32" Nullable="false" />
+    <Property Name="siparisTarih" Type="DateTime" Precision="3" />
+    <Property Name="tutar" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <NavigationProperty Name="SEPET" Relationship="Self.FK__SIPARIS__musteri__282DF8C2" FromRole="SIPARIS" ToRole="SEPET" />
+  </EntityType>
+  <EntityType Name="YAYINEVI">
+    <Key>
+      <PropertyRef Name="yayineviID" />
+    </Key>
+    <Property Name="yayineviID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="yayineviAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="KITAPs" Relationship="Self.FK__KITAP__yayineviI__5441852A" FromRole="YAYINEVI" ToRole="KITAP" />
+  </EntityType>
+  <EntityType Name="YAZAR">
+    <Key>
+      <PropertyRef Name="yazarID" />
+    </Key>
+    <Property Name="yazarID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="yazarAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="yazarSoyad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="KITAPs" Relationship="Self.FK__KITAP__yazarID__5535A963" FromRole="YAZAR" ToRole="KITAP" />
+  </EntityType>
+  <Association Name="FK__KITAP__kategoriI__534D60F1">
+    <End Role="KATEGORI" Type="Self.KATEGORI" Multiplicity="1" />
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KATEGORI">
+        <PropertyRef Name="kategoriID" />
+      </Principal>
+      <Dependent Role="KITAP">
+        <PropertyRef Name="kategoriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAP__yayineviI__5441852A">
+    <End Role="YAYINEVI" Type="Self.YAYINEVI" Multiplicity="1" />
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="YAYINEVI">
+        <PropertyRef Name="yayineviID" />
+      </Principal>
+      <Dependent Role="KITAP">
+        <PropertyRef Name="yayineviID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAP__yazarID__5535A963">
+    <End Role="YAZAR" Type="Self.YAZAR" Multiplicity="1" />
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="YAZAR">
+        <PropertyRef Name="yazarID" />
+      </Principal>
+      <Dependent Role="KITAP">
+        <PropertyRef Name="yazarID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAPSATI__kitap__5629CD9C">
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="1" />
+    <End Role="KITAPSATICI" Type="Self.KITAPSATICI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KITAP">
+        <PropertyRef Name="kitapID" />
+      </Principal>
+      <Dependent Role="KITAPSATICI">
+        <PropertyRef Name="kitapID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEPET__kitapID__59FA5E80">
+    <End Role="KITAP" Type="Self.KITAP" Multiplicity="1" />
+    <End Role="SEPET" Type="Self.SEPET" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KITAP">
+        <PropertyRef Name="kitapID" />
+      </Principal>
+      <Dependent Role="SEPET">
+        <PropertyRef Name="kitapID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__KITAPSATI__satic__571DF1D5">
+    <End Role="SATICI" Type="Self.SATICI" Multiplicity="1" />
+    <End Role="KITAPSATICI" Type="Self.KITAPSATICI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SATICI">
+        <PropertyRef Name="saticiID" />
+      </Principal>
+      <Dependent Role="KITAPSATICI">
+        <PropertyRef Name="saticiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__MUSTERI__kID__5812160E">
+    <End Role="KULLANICI" Type="Self.KULLANICI" Multiplicity="1" />
+    <End Role="MUSTERI" Type="Self.MUSTERI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KULLANICI">
+        <PropertyRef Name="kID" />
+      </Principal>
+      <Dependent Role="MUSTERI">
+        <PropertyRef Name="kID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SATICI__kID__59063A47">
+    <End Role="KULLANICI" Type="Self.KULLANICI" Multiplicity="1" />
+    <End Role="SATICI" Type="Self.SATICI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KULLANICI">
+        <PropertyRef Name="kID" />
+      </Principal>
+      <Dependent Role="SATICI">
+        <PropertyRef Name="kID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEPET__musteriID__5AEE82B9">
+    <End Role="MUSTERI" Type="Self.MUSTERI" Multiplicity="1" />
+    <End Role="SEPET" Type="Self.SEPET" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MUSTERI">
+        <PropertyRef Name="musteriID" />
+      </Principal>
+      <Dependent Role="SEPET">
+        <PropertyRef Name="musteriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SIPARIS__musteri__282DF8C2">
+    <End Role="SEPET" Type="Self.SEPET" Multiplicity="1" />
+    <End Role="SIPARIS" Type="Self.SIPARI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEPET">
+        <PropertyRef Name="sepetID" />
+      </Principal>
+      <Dependent Role="SIPARIS">
+        <PropertyRef Name="musteriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="KITAPPAZARIEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="KATEGORIs" EntityType="Self.KATEGORI" />
+    <EntitySet Name="KITAPs" EntityType="Self.KITAP" />
+    <EntitySet Name="KITAPSATICIs" EntityType="Self.KITAPSATICI" />
+    <EntitySet Name="KULLANICIs" EntityType="Self.KULLANICI" />
+    <EntitySet Name="MUSTERIs" EntityType="Self.MUSTERI" />
+    <EntitySet Name="SATICIs" EntityType="Self.SATICI" />
+    <EntitySet Name="SEPETs" EntityType="Self.SEPET" />
+    <EntitySet Name="SIPARIS" EntityType="Self.SIPARI" />
+    <EntitySet Name="YAYINEVIs" EntityType="Self.YAYINEVI" />
+    <EntitySet Name="YAZARs" EntityType="Self.YAZAR" />
+    <AssociationSet Name="FK__KITAP__kategoriI__534D60F1" Association="Self.FK__KITAP__kategoriI__534D60F1">
+      <End Role="KATEGORI" EntitySet="KATEGORIs" />
+      <End Role="KITAP" EntitySet="KITAPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAP__yayineviI__5441852A" Association="Self.FK__KITAP__yayineviI__5441852A">
+      <End Role="YAYINEVI" EntitySet="YAYINEVIs" />
+      <End Role="KITAP" EntitySet="KITAPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAP__yazarID__5535A963" Association="Self.FK__KITAP__yazarID__5535A963">
+      <End Role="YAZAR" EntitySet="YAZARs" />
+      <End Role="KITAP" EntitySet="KITAPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAPSATI__kitap__5629CD9C" Association="Self.FK__KITAPSATI__kitap__5629CD9C">
+      <End Role="KITAP" EntitySet="KITAPs" />
+      <End Role="KITAPSATICI" EntitySet="KITAPSATICIs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEPET__kitapID__59FA5E80" Association="Self.FK__SEPET__kitapID__59FA5E80">
+      <End Role="KITAP" EntitySet="KITAPs" />
+      <End Role="SEPET" EntitySet="SEPETs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__KITAPSATI__satic__571DF1D5" Association="Self.FK__KITAPSATI__satic__571DF1D5">
+      <End Role="SATICI" EntitySet="SATICIs" />
+      <End Role="KITAPSATICI" EntitySet="KITAPSATICIs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__MUSTERI__kID__5812160E" Association="Self.FK__MUSTERI__kID__5812160E">
+      <End Role="KULLANICI" EntitySet="KULLANICIs" />
+      <End Role="MUSTERI" EntitySet="MUSTERIs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SATICI__kID__59063A47" Association="Self.FK__SATICI__kID__59063A47">
+      <End Role="KULLANICI" EntitySet="KULLANICIs" />
+      <End Role="SATICI" EntitySet="SATICIs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEPET__musteriID__5AEE82B9" Association="Self.FK__SEPET__musteriID__5AEE82B9">
+      <End Role="MUSTERI" EntitySet="MUSTERIs" />
+      <End Role="SEPET" EntitySet="SEPETs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SIPARIS__musteri__282DF8C2" Association="Self.FK__SIPARIS__musteri__282DF8C2">
+      <End Role="SEPET" EntitySet="SEPETs" />
+      <End Role="SIPARIS" EntitySet="SIPARIS" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

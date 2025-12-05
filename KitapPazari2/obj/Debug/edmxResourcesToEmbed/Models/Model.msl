@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="KITAPPAZARIModelStoreContainer" CdmEntityContainer="KITAPPAZARIEntities">
+    <EntitySetMapping Name="KATEGORIs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.KATEGORI">
+        <MappingFragment StoreEntitySet="KATEGORI">
+          <ScalarProperty Name="kategoriID" ColumnName="kategoriID" />
+          <ScalarProperty Name="kategoriAdi" ColumnName="kategoriAdi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KITAPs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.KITAP">
+        <MappingFragment StoreEntitySet="KITAP">
+          <ScalarProperty Name="kitapID" ColumnName="kitapID" />
+          <ScalarProperty Name="kitapAdi" ColumnName="kitapAdi" />
+          <ScalarProperty Name="basımYili" ColumnName="basımYili" />
+          <ScalarProperty Name="sayfaSayisi" ColumnName="sayfaSayisi" />
+          <ScalarProperty Name="fiyat" ColumnName="fiyat" />
+          <ScalarProperty Name="yayineviID" ColumnName="yayineviID" />
+          <ScalarProperty Name="kategoriID" ColumnName="kategoriID" />
+          <ScalarProperty Name="yazarID" ColumnName="yazarID" />
+          <ScalarProperty Name="kitapResmi" ColumnName="kitapResmi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KITAPSATICIs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.KITAPSATICI">
+        <MappingFragment StoreEntitySet="KITAPSATICI">
+          <ScalarProperty Name="kitapSaticiID" ColumnName="kitapSaticiID" />
+          <ScalarProperty Name="kitapID" ColumnName="kitapID" />
+          <ScalarProperty Name="saticiID" ColumnName="saticiID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KULLANICIs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.KULLANICI">
+        <MappingFragment StoreEntitySet="KULLANICI">
+          <ScalarProperty Name="kID" ColumnName="kID" />
+          <ScalarProperty Name="kAdi" ColumnName="kAdi" />
+          <ScalarProperty Name="kSoyad" ColumnName="kSoyad" />
+          <ScalarProperty Name="kAdresi" ColumnName="kAdresi" />
+          <ScalarProperty Name="kMail" ColumnName="kMail" />
+          <ScalarProperty Name="kTel" ColumnName="kTel" />
+          <ScalarProperty Name="kKullaniciAdi" ColumnName="kKullaniciAdi" />
+          <ScalarProperty Name="kSifre" ColumnName="kSifre" />
+          <ScalarProperty Name="rol" ColumnName="rol" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MUSTERIs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.MUSTERI">
+        <MappingFragment StoreEntitySet="MUSTERI">
+          <ScalarProperty Name="musteriID" ColumnName="musteriID" />
+          <ScalarProperty Name="kID" ColumnName="kID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SATICIs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.SATICI">
+        <MappingFragment StoreEntitySet="SATICI">
+          <ScalarProperty Name="saticiID" ColumnName="saticiID" />
+          <ScalarProperty Name="kID" ColumnName="kID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEPETs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.SEPET">
+        <MappingFragment StoreEntitySet="SEPET">
+          <ScalarProperty Name="sepetID" ColumnName="sepetID" />
+          <ScalarProperty Name="kitapID" ColumnName="kitapID" />
+          <ScalarProperty Name="musteriID" ColumnName="musteriID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SIPARIS">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.SIPARI">
+        <MappingFragment StoreEntitySet="SIPARIS">
+          <ScalarProperty Name="siparisID" ColumnName="siparisID" />
+          <ScalarProperty Name="musteriID" ColumnName="musteriID" />
+          <ScalarProperty Name="siparisTarih" ColumnName="siparisTarih" />
+          <ScalarProperty Name="tutar" ColumnName="tutar" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="YAYINEVIs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.YAYINEVI">
+        <MappingFragment StoreEntitySet="YAYINEVI">
+          <ScalarProperty Name="yayineviID" ColumnName="yayineviID" />
+          <ScalarProperty Name="yayineviAdi" ColumnName="yayineviAdi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="YAZARs">
+      <EntityTypeMapping TypeName="KITAPPAZARIModel.YAZAR">
+        <MappingFragment StoreEntitySet="YAZAR">
+          <ScalarProperty Name="yazarID" ColumnName="yazarID" />
+          <ScalarProperty Name="yazarAdi" ColumnName="yazarAdi" />
+          <ScalarProperty Name="yazarSoyad" ColumnName="yazarSoyad" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

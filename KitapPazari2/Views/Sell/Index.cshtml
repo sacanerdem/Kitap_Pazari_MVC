@@ -1,0 +1,54 @@
+﻿@model KitapPazari2.Models.KITAP
+
+@{
+    ViewBag.Title = "Kitap Sat";
+}
+
+<h2>Kitap Sat</h2>
+
+@using (Html.BeginForm("Create", "Sell", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.Label("Kitap Adı")
+        @Html.TextBoxFor(m => m.kitapAdi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Kategori")
+        @Html.DropDownListFor(m => m.kategoriID, (SelectList)ViewBag.Kategoriler, "Seçiniz", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Yayınevi")
+        @Html.DropDownListFor(m => m.yayineviID, (SelectList)ViewBag.Yayinevleri, "Seçiniz", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Yazar")
+        @Html.DropDownListFor(m => m.yazarID, (SelectList)ViewBag.Yazarlar, "Seçiniz", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Fiyat")
+        @Html.TextBoxFor(m => m.fiyat, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Sayfa Sayısı")
+        @Html.TextBoxFor(m => m.sayfaSayisi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Basım Yılı")
+        @Html.TextBoxFor(m => m.basımYili, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Kitap Resmi")
+        <input type="file" name="kitapResmiDosya" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+}
